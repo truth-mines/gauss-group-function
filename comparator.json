@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GaussGroupFunction.pgroup_gaussFun_lt_three_classification",
+    "GaussGroupFunction.pgroup_gaussFun_not_three",
+    "GaussGroupFunction.odd_pgroup_noncyclic_gaussFun_ge_thirtyseven_ninths",
+    "GaussGroupFunction.twoGroup_normal_elemAb_three_gaussFun_ge_bound",
+    "GaussGroupFunction.nilpotent_gaussFun_lt_three_classification",
+    "GaussGroupFunction.nilpotent_gaussFun_values_below_three",
+    "GaussGroupFunction.allSylowCyclic_gaussFun_no_gap_lt_four",
+    "GaussGroupFunction.allSylowCyclic_gaussFun_lt_three_classification",
+    "GaussGroupFunction.allSylowCyclic_gaussFun_eq_two_classification",
+    "GaussGroupFunction.allSylowCyclic_gaussFun_eq_three_classification",
+    "GaussGroupFunction.coprime_semidirect_gaussFun_mono",
+    "GaussGroupFunction.coprime_semidirectProduct_gaussFun_mono",
+    "GaussGroupFunction.coprime_semidirect_nontrivial_action_gt_three",
+    "GaussGroupFunction.automatic_normal_two_complement_twoPowMulTwo_or_modular",
+    "GaussGroupFunction.no_normal_two_complement_cyclicMaximal_sylowTwo_ge_three",
+    "GaussGroupFunction.dihedral_quaternion_semidihedral_sylowTwo_ge_three",
+    "GaussGroupFunction.centerless_spectrum_ge_one_add_card",
+    "GaussGroupFunction.even_simple_subgroup_ge_three",
+    "GaussGroupFunction.even_nonabelian_simple_ge_three",
+    "GaussGroupFunction.witness_gaussFun_eq_two",
+    "GaussGroupFunction.witness_abelian_gaussFun_eq_three_sub_inv_two_pow",
+    "GaussGroupFunction.witness_modular_gaussFun_eq_three_sub_inv_two_pow",
+    "GaussGroupFunction.witness_zgroup_gaussFun_eq_three",
+    "GaussGroupFunction.witness_qeight_semidirect_gaussFun_eq_three",
+    "GaussGroupFunction.witness_vfour_semidirect_gaussFun_eq_seven_halves"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

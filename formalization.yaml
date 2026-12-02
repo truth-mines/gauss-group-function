@@ -1,0 +1,307 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: >-
+    Group-Theoretical Gauss Function Below Three: Structural Classifications, Lower Bounds, and
+    Witness Families
+  description: >-
+    Lean 4.35.0 formalization of structural classification theorems, lower bounds, and explicit
+    witness families for the group-theoretical Gauss function
+    f(G) = (1 / |G|) * sum_{H <= G} |Aut(H)|, targeting Problem 7.2 and Conjecture 7.1
+    (conj:below-72) of Alejandro Rey Sanchez (arXiv:2611.36760v1, Section 7.4). All 25 compared
+    theorems in Challenge.lean use only elementary finite group theory and standard Lean axioms,
+    with no Feit-Thompson odd-order theorem, no classification of finite simple groups, and no
+    reliance on the automorphism-order conjecture. The development completely classifies finite
+    p-groups and finite nilpotent groups with f(G) < 3 (proving f(P) != 3 for every finite
+    p-group, 37/9 <= f(P) for noncyclic odd p-groups, and 137/32 <= f(P) when a 2-group has a
+    normal elementary abelian subgroup of order 8), classifies all-Sylow-cyclic (Z-) groups below
+    4 with exact image {1, 2, 3}, proves coprime semidirect monotonicity f(P) <= f(K rtimes P)
+    and 3 < f(K rtimes P) for nontrivial coprime noncyclic p-group actions, resolves all six
+    cyclic-maximal noncyclic Sylow 2-subgroup regimes, proves the universal centerless-spectrum
+    lower bound 1 + k <= f(G) and 3 <= f(G) for groups with an even-order non-abelian simple
+    subgroup via an elementary Baer-Suzuki involution theorem, and verifies six infinite witness
+    families attaining 2, 3 - 2^(-k), 3, and 7/2. Full Problem 7.2 for arbitrary finite groups
+    and the forward inclusion of Conjecture 7.1 remain open.
+  authors:
+  - tomato414941
+  license: MIT
+  responsible_maintainers:
+  - tomato414941
+classification:
+  arxiv:
+  - math.GR
+  - math.NT
+  msc2020:
+  - 20D15
+  - 20D45
+  - 20D20
+  - 20D10
+  - 20D05
+sources:
+- title: >-
+    Structural classifications, coprime semidirect and cyclic-maximal Sylow 2-subgroup bounds,
+    centerless-spectrum bounds, and Z-group formula for the group-theoretical Gauss function
+    below three
+  type: original-proof
+  relationship: other
+  note: >-
+    Self-contained elementary finite group theory proofs establishing: the complete p-group and
+    nilpotent classifications below 3 (with f(P) != 3, odd noncyclic p-group bound 37/9, and
+    normal Z_2^3 bound 137/32); Burnside's normal p-complement theorem, Holder's Z-group
+    structure theorem, an exact closed form for f(Z_u rtimes_r Z_v), and the full Z-group
+    classification below 4; internal and external coprime semidirect monotonicity
+    f(P) <= f(K rtimes P) and strict inequality 3 < f(K rtimes P) under nontrivial noncyclic
+    p-group action; Frobenius's normal p-complement criterion for Sylow 2-subgroups
+    Z_{2^k} x Z_2 (k >= 2) and M_{2^n} (n >= 4), no-normal-2-complement lower bound 3 <= f(G)
+    across all six cyclic-maximal Sylow 2-subgroup families, and unconditional 3 <= f(G) for
+    dihedral, generalized quaternion, and semidihedral Sylow 2-subgroups; the universal
+    centerless-spectrum bound 1 + k <= f(G) and an elementary 2-Zipper Baer-Suzuki involution
+    proof of 3 <= f(G) for groups containing an even-order non-abelian simple subgroup; and
+    explicit witness families Q_8 rtimes Z_{3^k} (at 3) and V_4 rtimes Z_{3^k} (at 7/2).
+    Prior-art check on 2026-12-01 across 8 venues (arXiv, OpenAlex, Palomar, LeftToSolve, GitHub
+    issues/repositories/code, upstream PRs/issues) returned arXiv:2611.36760v1, its companion
+    repository https://github.com/alex-reysa/gauss-group-function-lean, and unrelated hits,
+    finding no prior proof or Lean 4 formalization of the non-abelian p-group, nilpotent,
+    Z-group, coprime semidirect, cyclic-maximal Sylow 2-subgroup, or centerless-spectrum
+    theorems for Problem 7.2 and Conjecture 7.1; global novelty beyond searched indexed sources
+    as of 2026-12-01 is not claimed.
+- title: Accumulation points and small values of the group-theoretical Gauss function
+  authors:
+  - Alejandro Rey Sanchez
+  id: https://arxiv.org/abs/2611.36760v1
+  type: paper
+  location: >-
+    Sections 3, 5, 6, and 7 (Section 7.1 Lean formalization, Section 7.4 Conjecture 7.1 and
+    Problem 7.2)
+  relationship: background
+  note: >-
+    Establishes the embedding identity S(G) = sum_{[H]} |Inj(H, G)|, coprime multiplicativity,
+    closed forms for rank-2 abelian p-groups and modular p-groups M_{p^n}, and the abelian
+    classification for f(G) < 3 (formalized in Lean 4 in Section 7.1), then poses Conjecture 7.1
+    (conj:below-72) and Problem 7.2 for general finite groups in Section 7.4.
+related_formalizations:
+- id: https://github.com/alex-reysa/gauss-group-function-lean
+  relationship: independent
+  note: >-
+    Companion Lean 4 repository for arXiv:2611.36760v1 formalizing the foundational embedding
+    identity, coprime multiplicativity, abelian classification below 3, and modular p-group
+    formula. Those foundational ingredients are re-developed self-contained in Defs.lean,
+    Embedding.lean, and ModularGroup.lean as the base for the non-abelian classifications and
+    lower bounds here.
+- id: https://github.com/tomato414941/truth-mines/tree/0ac339082b80e06e4579e6257e8e1d4271422cce/TruthMines/GaussGroupFunction
+  relationship: adapts
+  note: >-
+    Initial Lean 4.33.1 formalization in the truth-mines repository (landed at commit
+    0ac339082b80e06e4579e6257e8e1d4271422cce, following audit refinement commit
+    f539e4278c87e7a0a04cc032cac7e42268b32a02) from which this standalone Lean 4.35.0
+    module-system package was extracted and adapted for Palomar Comparator verification.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all 25 compared theorems in Challenge.lean
+    using only standard axioms [propext, Classical.choice, Quot.sound]. Settles Problem 7.2 on
+    finite p-groups, finite nilpotent groups, all-Sylow-cyclic (Z-) groups, coprime semidirect
+    products K rtimes P with noncyclic p-group acting nontrivially, and finite groups containing
+    an even-order non-abelian simple subgroup; resolves all six cyclic-maximal noncyclic Sylow
+    2-subgroup regimes; settles Conjecture 7.1 on all Z-groups below 4; and establishes the
+    reverse inclusion {1, 2, 3} union {3 - 2^(-k) : k >= 1} subseteq Im(f) cap [1, 7/2). The
+    full classification of arbitrary finite groups with f(G) < 3 (Problem 7.2) and the forward
+    inclusion Im(f) cap [1, 7/2) subseteq {1, 2, 3} union {3 - 2^(-k) : k >= 1} (Conjecture 7.1)
+    remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      AI-assisted proof construction, Lean 4 formalization, automated independent audit, and port
+      to standalone Lean 4.35.0 module syntax under human supervision.
+  notes: >-
+    Initial proof development, Lean 4 formalization, and automated audit were carried out under
+    supervision of tomato414941, with audit refinements landed in upstream commit
+    f539e4278c87e7a0a04cc032cac7e42268b32a02 (repository snapshot
+    0ac339082b80e06e4579e6257e8e1d4271422cce), then extracted and ported to standalone Lean
+    4.35.0 module syntax for Palomar Comparator verification.
+fidelity:
+  divergences: >-
+    The 25 theorems in Challenge.lean state the finite group families directly via explicit
+    Mathlib-only constructions (ModularPGroup, SemidihedralGroup, CoprimeMetacyclic,
+    VFourSemidirectThreePow, QEightSemidirectThreePow) and Mathlib standard groups (ZMod,
+    DihedralGroup, QuaternionGroup) with universe-polymorphic group carriers Type*. For
+    degenerate parameter values outside the mathematical hypothesis range (such as n < 3 for
+    ModularPGroup, n < 4 for SemidihedralGroup, or 3 not dividing m for VFourSemidirectOdd and
+    QEightSemidirectOdd), the twist defaults to 1 so the Group instances hold unconditionally;
+    every theorem enforces the exact mathematical parameter bounds in its hypotheses.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Automated proof and statement-alignment audit against arXiv:2611.36760v1
+  - Standalone packaging, axiom, and Palomar Comparator verification
+  notes: >-
+    No independent human peer review has been performed yet; tomato414941 supervised the workflow
+    as responsible author and maintainer. Automated auditing verified definitions, theorem
+    statements, and proof integrity against arXiv:2611.36760v1. All 25 compared theorems are
+    checked by Lean 4.35.0 and verified by Palomar Comparator.
+alignment:
+  namespace: GaussGroupFunction
+  statements:
+  - source: Problem 7.2 (arXiv:2611.36760v1) on finite p-groups
+    lean: GaussGroupFunction.pgroup_gaussFun_lt_three_classification
+    module: Challenge
+    status: proved
+    note: >-
+      A finite p-group P satisfies gaussFun P < 3 iff P is cyclic, Z_{2^k} x Z_2 (p = 2, k >= 1),
+      or ModularPGroup 2 n (p = 2, n >= 4).
+  - source: Exclusion of value 3 on finite p-groups (Problem 7.2 / Conjecture 7.1)
+    lean: GaussGroupFunction.pgroup_gaussFun_not_three
+    module: Challenge
+    status: proved
+    note: No finite p-group attains gaussFun P = 3.
+  - source: Odd-order noncyclic p-group lower bound
+    lean: GaussGroupFunction.odd_pgroup_noncyclic_gaussFun_ge_thirtyseven_ninths
+    module: Challenge
+    status: proved
+    note: Every noncyclic finite p-group of odd prime order p != 2 satisfies 37/9 <= gaussFun P.
+  - source: Normal elementary abelian rank-three 2-subgroup bound
+    lean: GaussGroupFunction.twoGroup_normal_elemAb_three_gaussFun_ge_bound
+    module: Challenge
+    status: proved
+    note: >-
+      Every finite 2-group containing a normal elementary abelian subgroup of order 8 satisfies
+      137/32 <= gaussFun P.
+  - source: Problem 7.2 (arXiv:2611.36760v1) on finite nilpotent groups
+    lean: GaussGroupFunction.nilpotent_gaussFun_lt_three_classification
+    module: Challenge
+    status: proved
+    note: >-
+      A finite nilpotent group G satisfies gaussFun G < 3 iff G is cyclic,
+      (Z_{2^k} x Z_2) x Z_m (k >= 1, m >= 1 odd), or ModularPGroup 2 n x Z_m (n >= 4, m >= 1 odd).
+  - source: Value set below 3 on finite nilpotent groups (Conjecture 7.1)
+    lean: GaussGroupFunction.nilpotent_gaussFun_values_below_three
+    module: Challenge
+    status: proved
+    note: >-
+      Every finite nilpotent group G with gaussFun G < 3 satisfies gaussFun G = 1 or
+      gaussFun G = 3 - 1 / 2^k for some k >= 1.
+  - source: Conjecture 7.1 (arXiv:2611.36760v1) on all-Sylow-cyclic (Z-) groups below 4
+    lean: GaussGroupFunction.allSylowCyclic_gaussFun_no_gap_lt_four
+    module: Challenge
+    status: proved
+    note: >-
+      Every all-Sylow-cyclic finite group satisfies gaussFun G in {1, 2, 3} or 4 <= gaussFun G,
+      excluding (2, 3) union (3, 4).
+  - source: Problem 7.2 (arXiv:2611.36760v1) on all-Sylow-cyclic (Z-) groups
+    lean: GaussGroupFunction.allSylowCyclic_gaussFun_lt_three_classification
+    module: Challenge
+    status: proved
+    note: >-
+      An all-Sylow-cyclic finite group satisfies gaussFun G < 3 iff G is cyclic or
+      CoprimeMetacyclic 3 (2^k) (-1) x Z_m (k >= 1, m >= 1, gcd(m, 6) = 1).
+  - source: Exact characterization of Z-groups with gaussFun G = 2
+    lean: GaussGroupFunction.allSylowCyclic_gaussFun_eq_two_classification
+    module: Challenge
+    status: proved
+    note: >-
+      An all-Sylow-cyclic finite group satisfies gaussFun G = 2 iff G is isomorphic to
+      CoprimeMetacyclic 3 (2^k) (-1) x Z_m (k >= 1, m >= 1, gcd(m, 6) = 1).
+  - source: Exact characterization of Z-groups with gaussFun G = 3
+    lean: GaussGroupFunction.allSylowCyclic_gaussFun_eq_three_classification
+    module: Challenge
+    status: proved
+    note: >-
+      An all-Sylow-cyclic finite group satisfies gaussFun G = 3 iff G is isomorphic to
+      CoprimeMetacyclic p (q^k) r x Z_m (primes p = 2q + 1, ord(r) = q, k >= 1, m >= 1,
+      gcd(m, p*q) = 1) or CoprimeMetacyclic 5 (2^k) zmodFiveUnitTwo x Z_m (k >= 2, m >= 1,
+      gcd(m, 10) = 1).
+  - source: Internal coprime semidirect monotonicity
+    lean: GaussGroupFunction.coprime_semidirect_gaussFun_mono
+    module: Challenge
+    status: proved
+    note: For any internal coprime semidirect product G = K rtimes P, gaussFun P <= gaussFun G.
+  - source: External coprime semidirect monotonicity
+    lean: GaussGroupFunction.coprime_semidirectProduct_gaussFun_mono
+    module: Challenge
+    status: proved
+    note: >-
+      For any external coprime semidirect product SemidirectProduct N H phi with gcd(|N|, |H|) = 1,
+      gaussFun H <= gaussFun (SemidirectProduct N H phi).
+  - source: Strict lower bound for nontrivial coprime noncyclic p-group actions
+    lean: GaussGroupFunction.coprime_semidirect_nontrivial_action_gt_three
+    module: Challenge
+    status: proved
+    note: >-
+      If G = K rtimes P is a coprime semidirect product with noncyclic p-group P acting
+      nontrivially on K, then 3 < gaussFun G.
+  - source: Automatic normal 2-complement for Sylow 2-subgroups Z_{2^k} x Z_2 (k >= 2) and M_{2^n}
+    lean: GaussGroupFunction.automatic_normal_two_complement_twoPowMulTwo_or_modular
+    module: Challenge
+    status: proved
+    note: >-
+      Every finite group whose Sylow 2-subgroup is Z_{2^k} x Z_2 (k >= 2) or ModularPGroup 2 n
+      (n >= 4) admits a normal odd-order 2-complement.
+  - source: No-normal-2-complement lower bound across all cyclic-maximal Sylow 2-subgroup families
+    lean: GaussGroupFunction.no_normal_two_complement_cyclicMaximal_sylowTwo_ge_three
+    module: Challenge
+    status: proved
+    note: >-
+      Every finite group with no normal 2-complement whose Sylow 2-subgroup is V_4,
+      Z_{2^k} x Z_2 (k >= 2), M_{2^n} (n >= 4), D_{2^n} (n >= 3), Q_{2^n} (n >= 3), or
+      SD_{2^n} (n >= 4) satisfies 3 <= gaussFun G.
+  - source: Unconditional lower bound for dihedral, quaternion, and semidihedral Sylow 2-subgroups
+    lean: GaussGroupFunction.dihedral_quaternion_semidihedral_sylowTwo_ge_three
+    module: Challenge
+    status: proved
+    note: >-
+      Every finite group whose Sylow 2-subgroup is D_{2^n} (n >= 3), Q_{2^n} (n >= 3), or
+      SD_{2^n} (n >= 4) satisfies 3 <= gaussFun G.
+  - source: Universal centerless-spectrum lower bound
+    lean: GaussGroupFunction.centerless_spectrum_ge_one_add_card
+    module: Challenge
+    status: proved
+    note: >-
+      If G contains a finset s of pairwise non-isomorphic nontrivial centerless subgroups, then
+      1 + s.card <= gaussFun G.
+  - source: Lower bound for groups containing an even-order non-abelian simple subgroup
+    lean: GaussGroupFunction.even_simple_subgroup_ge_three
+    module: Challenge
+    status: proved
+    note: Every finite group containing an even-order non-abelian simple subgroup has 3 <= gaussFun G.
+  - source: Lower bound for even-order finite non-abelian simple groups
+    lean: GaussGroupFunction.even_nonabelian_simple_ge_three
+    module: Challenge
+    status: proved
+    note: Every finite even-order non-abelian simple group satisfies 3 <= gaussFun G.
+  - source: Infinite witness family at gaussFun = 2
+    lean: GaussGroupFunction.witness_gaussFun_eq_two
+    module: Challenge
+    status: proved
+    note: For all k >= 1, gaussFun (CoprimeMetacyclic 3 (2^k) (-1)) = 2.
+  - source: Infinite abelian witness family at gaussFun = 3 - 2^(-k) (arXiv:2611.36760v1)
+    lean: GaussGroupFunction.witness_abelian_gaussFun_eq_three_sub_inv_two_pow
+    module: Challenge
+    status: proved
+    note: For all k >= 1, gaussFun (Z_{2^k} x Z_2) = 3 - 1 / 2^k.
+  - source: Infinite modular 2-group witness family at gaussFun = 3 - 2^(-(n - 1)) (arXiv:2611.36760v1)
+    lean: GaussGroupFunction.witness_modular_gaussFun_eq_three_sub_inv_two_pow
+    module: Challenge
+    status: proved
+    note: For all n >= 4, gaussFun (ModularPGroup 2 n) = 3 - 1 / 2^(n - 1).
+  - source: Infinite Z-group witness family at gaussFun = 3
+    lean: GaussGroupFunction.witness_zgroup_gaussFun_eq_three
+    module: Challenge
+    status: proved
+    note: For all k >= 2, gaussFun (CoprimeMetacyclic 5 (2^k) zmodFiveUnitTwo) = 3.
+  - source: Infinite non-Z-group witness family at gaussFun = 3 (Q_8 rtimes Z_{3^k})
+    lean: GaussGroupFunction.witness_qeight_semidirect_gaussFun_eq_three
+    module: Challenge
+    status: proved
+    note: For all k >= 1, gaussFun (QEightSemidirectThreePow k) = 3.
+  - source: Infinite boundary witness family at gaussFun = 7/2 (V_4 rtimes Z_{3^k})
+    lean: GaussGroupFunction.witness_vfour_semidirect_gaussFun_eq_seven_halves
+    module: Challenge
+    status: proved
+    note: For all k >= 1, gaussFun (VFourSemidirectThreePow k) = 7 / 2.
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator).

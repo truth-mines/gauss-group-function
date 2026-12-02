@@ -1,0 +1,12 @@
+module
+
+public import GaussGroupFunction.ChallengeDefs
+public import GaussGroupFunction.Defs
+public import GaussGroupFunction.Embedding
+public import GaussGroupFunction.ModularGroup
+public import GaussGroupFunction.PGroupClassification
+public import GaussGroupFunction.ZGroupFormula
+public import GaussGroupFunction.SemidirectMonotonicity
+public import GaussGroupFunction.CenterlessSpectrum
+public import GaussGroupFunction.CyclicMaximalSylowTwo
+public import GaussGroupFunction.MainTheorems

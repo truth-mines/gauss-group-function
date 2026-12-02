@@ -1,0 +1,30 @@
+{
+  "title": "Group-Theoretical Gauss Function Below Three: Structural Classifications, Lower Bounds, and Witness Families (Lean 4)",
+  "description": "Machine-checked Lean 4.35.0 formalization of structural classification theorems, lower bounds, and explicit witness families for the group-theoretical Gauss function f(G) = (1 / |G|) * sum_{H <= G} |Aut(H)|, targeting Problem 7.2 and Conjecture 7.1 of Alejandro Rey Sanchez (arXiv:2611.36760v1, Section 7.4). Resolves Problem 7.2 completely on finite p-groups, finite nilpotent groups, all-Sylow-cyclic (Z-) groups, coprime semidirect products K rtimes P with noncyclic p-group P acting nontrivially, and finite groups containing an even-order non-abelian simple subgroup; establishes automatic normal 2-complements for Sylow 2-subgroups Z_{2^k} x Z_2 (k >= 2) and M_{2^n} (n >= 4), proves 3 <= f(G) across all cyclic-maximal noncyclic Sylow 2-subgroup regimes without a normal 2-complement and unconditionally for dihedral, generalized quaternion, and semidihedral Sylow 2-subgroups, settles Conjecture 7.1 on all Z-groups below 4, and proves six infinite witness families at 2, 3 - 2^(-k), 3, and 7/2 using only elementary finite group theory and standard Lean axioms.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "tomato414941"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "finite group theory",
+    "group-theoretical Gauss function",
+    "automorphism group",
+    "p-groups",
+    "nilpotent groups",
+    "Z-groups",
+    "Sylow subgroups",
+    "Baer-Suzuki theorem"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2611.36760",
+      "relation": "cites",
+      "scheme": "url"
+    }
+  ]
+}
